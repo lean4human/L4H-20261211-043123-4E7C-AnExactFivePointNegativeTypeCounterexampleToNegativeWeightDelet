@@ -2,17 +2,15 @@ import Target
 
 open scoped Matrix
 
-noncomputable section
-
-private def scale : ℝ := Real.log (20 / 19)
+private noncomputable def scale : ℝ := Real.log (20 / 19)
 
 private theorem scale_pos : 0 < scale := Real.log_pos (by norm_num)
 
-private def bits : Fin 5 → Fin 5 → ℝ :=
+private noncomputable def bits : Fin 5 → Fin 5 → ℝ :=
   ![![0, 0, 0, 0, 0], ![1, 1, 0, 0, 1], ![0, 0, 1, 0, 1],
     ![0, 1, 0, 1, 1], ![0, 0, 1, 1, 1]]
 
-private def embedding (i : Fin 5) : EuclideanSpace ℝ (Fin 5) :=
+private noncomputable def embedding (i : Fin 5) : EuclideanSpace ℝ (Fin 5) :=
   WithLp.toLp 2 (Real.sqrt scale • bits i)
 
 private theorem embedding_dist (i j : Fin 5) :
@@ -28,7 +26,7 @@ private theorem embedding_dist (i j : Fin 5) :
 private def powers : Matrix (Fin 5) (Fin 5) ℕ :=
   !![0, 3, 2, 3, 3; 3, 0, 3, 2, 4; 2, 3, 0, 3, 1; 3, 2, 3, 0, 2; 3, 4, 1, 2, 0]
 
-private def kernel : Matrix (Fin 5) (Fin 5) ℝ := fun i j => (19 / 20 : ℝ) ^ powers i j
+private noncomputable def kernel : Matrix (Fin 5) (Fin 5) ℝ := fun i j => (19 / 20 : ℝ) ^ powers i j
 
 private theorem Zfive_eq : Zfive = kernel := by
   have hcast (i j : Fin 5) : hamH i j = (powers i j : ℝ) := by
@@ -40,14 +38,14 @@ private theorem Zfive_eq : Zfive = kernel := by
   change Real.exp (-(scale * hamH i j)) = (19 / 20 : ℝ) ^ powers i j
   rw [hcast, ← neg_mul, mul_comm (-scale), Real.exp_nat_mul, hExp]
 
-private def lower : Matrix (Fin 5) (Fin 5) ℝ :=
+private noncomputable def lower : Matrix (Fin 5) (Fin 5) ℝ :=
   !![1, 0, 0, 0, 0;
     6859/8000, 1, 0, 0, 0;
     361/400, 137180/434721, 1, 0, 0;
     6859/8000, 274721/434721, 68590/354721, 1, 0;
     6859/8000, 130321/434721, 19/20, 128054281/222896800, 1]
 
-private def pivots : Fin 5 → ℝ :=
+private noncomputable def pivots : Fin 5 → ℝ :=
   ![1, 16954119/64000000, 4611373/28981400, 10866219/70944200, 1674313857801/35663488000000]
 
 private theorem kernel_posDef : kernel.PosDef := by
@@ -74,11 +72,11 @@ private theorem kernel_posDef : kernel.PosDef := by
 
 private def kept : Finset (Fin 5) := {0, 1, 4}
 
-private def firstWeights : Fin 5 → ℝ :=
+private noncomputable def firstWeights : Fin 5 → ℝ :=
   ![188194292000 / 558104619267, 254397360000 / 558104619267,
     -101751788000 / 558104619267, -21051416000 / 558104619267, 305206400000 / 558104619267]
 
-private def lastWeights : Fin 5 → ℝ :=
+private noncomputable def lastWeights : Fin 5 → ℝ :=
   ![3192200 / 11018319, 4564000 / 11018319, 0, 0, 4564000 / 11018319]
 
 private theorem solveOn_eq (A : Finset (Fin 5)) (w : Fin 5 → ℝ)
@@ -117,9 +115,9 @@ private theorem last_solve : solveOn kernel kept = lastWeights := by
     simp only [kept, Finset.mem_insert, Finset.mem_singleton] at hi
     rcases hi with rfl | rfl | rfl <;> norm_num [kept, kernel, powers, lastWeights]
 
-private def p : Fin 5 → ℝ := ![15961 / 61601, 22820 / 61601, 0, 0, 22820 / 61601]
+private noncomputable def p : Fin 5 → ℝ := ![15961 / 61601, 22820 / 61601, 0, 0, 22820 / 61601]
 
-private def competitor : Fin 5 → ℝ :=
+private noncomputable def competitor : Fin 5 → ℝ :=
   ![15945039 / 61601000, 22797180 / 61601000, 0, 61601 / 61601000, 22797180 / 61601000]
 
 private theorem deletion_eq : deletion kernel = ([Finset.univ, kept], p) := by
