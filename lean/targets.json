@@ -24,6 +24,30 @@
           "value": "Bouafia 的公开问题（arXiv:2605.03681v1，第4.1节，第18页）询问不可逆的负权重删除算法是否对所有有限负型度量空间都能算出使多样性最大的测度。本例对该问题的负型部分给出了具体且可精确验证的回答。\n\n本文取显式二进制点，其 Hamming 距离是欧氏距离的平方，从而为负型，并用张量积论证相似度矩阵的正定性。通过精确求解两个有理线性方程组得到删除输出，再沿指向集中于第3号点的单位质量的线段对二次目标函数作双线性展开，证明其严格下降。这否定地回答了该问题的负型部分。"
         }
       },
+      "review": {
+        "boundary_cases": "No boundary cases; the competitor is at the specific $\\varepsilon=1/1000$.",
+        "correspondence": {
+          "conclusion": "(i) $d$ is of negative type; (ii) every nonempty principal submatrix of $Z$ is positive definite; (iii) deletion makes exactly two solves (on $X$, then on $\\{0,1,4\\}$) and returns $p=\\frac1{61601}(15961,22820,0,0,22820)$; (iv) $p'=\\frac{999}{1000}p+\\frac1{1000}e_3=\\frac1{61601000}(15945039,22797180,0,61601,22797180)$ is a probability and $E(p)-E(p')=\\frac{1707687919}{246404000000000}>0$, so $p$ is not diversity-maximizing.",
+          "correspondence": "The data match the source exactly: `hamH` is eq. (eq:H), `dfive = log(20/19) * H`, `Zfive = exp(-d)` = (19/20)^H. Negative type is Bouafia's sqrt-embedding definition as quoted in the proof (`dist (φ i) (φ j) = √(d i j)` in `EuclideanSpace`). Every nonempty principal submatrix is `PosDef`. The deletion loop `peel` solves Z_A w = 1 with a genuine inverse (PD is part of the target), extends by zero, keeps {i : w_i > 0} and normalizes at the first solve with w ≥ 0, which is the Section 1 procedure with the w ≥ 0 stopping rule. The trace `[univ, {0,1,4}]` encodes 'stops after two solves', and fuel n+1 can never force an early stop because each non-stopping step removes a negative coordinate. The competitor, its identity with (999/1000)p + (1/1000)e_3, membership of both vectors in the simplex, and the exact gap 1707687919/246404000000000 > 0 are all stated, so the conclusion is neither weaker nor stronger than Theorem 1.",
+          "definitions": "$H$ is the $5\\times5$ Hamming distance matrix of $b_0=(0,0,0,0,0)$, $b_1=(1,1,0,0,1)$, $b_2=(0,0,1,0,1)$, $b_3=(0,1,0,1,1)$, $b_4=(0,0,1,1,1)$, displayed as eq. (eq:H). $d(i,j)=cH_{ij}$ with $c=\\log(20/19)$, $Z_{ij}=e^{-d(i,j)}=(19/20)^{H_{ij}}$, $E(p)=p^TZp$, $\\Delta_X$ the probability simplex. Negative type (Bouafia's definition, p.4): there is a map $\\varphi$ into a Euclidean space with $\\|\\varphi(i)-\\varphi(j)\\|=\\sqrt{d(i,j)}$. Deletion procedure: start with $A=X$; solve $Z_Aw_A=\\mathbf 1_A$, extend by zero; if some coordinate is negative replace $A$ by $\\{i:w_i>0\\}$ and repeat; at the first nonnegative solve return $p=w/\\sum_iw_i$.",
+          "hypotheses": "None beyond the fixed data.",
+          "reviewer": "site-review-tEPTpWs5tocsmuMm3tbfXp6yUscMOhmPH1WBDg1guB0",
+          "scope": "Original curated target direct-b26293f55aaa994a11d8c9eb / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $b_0=(0,0,0,0,0)$, $b_1=(1,1,0,0,1)$, $b_2=(0,0,1,0,1)$, $b_3=(0,1,0,1,1)$, $b_4=(0,0,1,1,1)$, let $H$ be the $5\\times5$ Hamming distance matrix of these points, $c=\\log(20/19)$, $d(i,j)=cH_{ij}$, and $Z_{ij}=e^{-d(i,j)}=(19/20)^{H_{ij}}$. Then: (i) $d$ is of negative type, i.e. there are a Euclidean space and a map $\\varphi$ with $\\|\\varphi(i)-\\varphi(j)\\|=\\sqrt{d(i,j)}$; (ii) every nonempty principal submatrix of $Z$ is positive definite; (iii) the deletion procedure (start with $A=X$, solve $Z_Aw_A=\\mathbf 1_A$ and extend by zero; if some coordinate is negative replace $A$ by $\\{i:w_i>0\\}$ and repeat; at the first nonnegative solve return $p=w/\\sum_i w_i$) makes exactly two solves, on $X$ and then on $\\{0,1,4\\}$, and returns $p=\\frac1{61601}(15961,22820,0,0,22820)$; (iv) with $E(p)=p^TZp$ and $p'=\\frac{999}{1000}p+\\frac1{1000}e_3=\\frac1{61601000}(15945039,22797180,0,61601,22797180)$, both probability vectors, $E(p)-E(p')=\\frac{1707687919}{246404000000000}>0$. So $p$ is not diversity-maximizing (a minimizer of $E$ on the simplex)."
+        },
+        "dependencies": "Hamming = squared Euclidean distance for binary vectors; tensor product of $\\begin{pmatrix}1&q\\\\q&1\\end{pmatrix}$ is positive definite; explicit rational solves; bilinear expansion (eq:expansion).",
+        "domains": "Indices $i,j\\in\\{0,\\dots,4\\}$; all vectors and matrices real.",
+        "evidence": {
+          "audit_sha256": "13ffda678a83690ece605b99960d7f5a1ba830609c708d3c684b0244068627e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "25ec8340638e3f604ca068b566c75a6e697bfd7b7d087dfddf51ba28eb6d50e5"
+        },
+        "nonvacuity": "No hypotheses; the statement is a concrete assertion about explicit data whose truth is verified in the proof (eqs. (eq:w0), (eq:w1), (eq:expansion)).",
+        "preparer": "site-publication-8dd44d53bb1981a4bb20da9ea5eeb9c965aa0172",
+        "reviewer": "site-review-tEPTpWs5tocsmuMm3tbfXp6yUscMOhmPH1WBDg1guB0",
+        "source_sha256": "9744ec433327877c051b73de4819115e6025b23c49046e09f11df2a461d8c4c8",
+        "target_digest": "a85ec48054691d29a8a143e9fb74f16789db8e71c9f2cea469c1cd1fad8f85a1"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "8dd44d53bb1981a4bb20da9ea5eeb9c965aa0172",
         "sha256": "9744ec433327877c051b73de4819115e6025b23c49046e09f11df2a461d8c4c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a85ec48054691d29a8a143e9fb74f16789db8e71c9f2cea469c1cd1fad8f85a1"
     }
   }
