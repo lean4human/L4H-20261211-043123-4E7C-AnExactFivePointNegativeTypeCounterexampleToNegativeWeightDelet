@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043123-4E7C-AnExactFivePointNegativeTypeCounterexampleToNegativeWeightDelet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $b_0=(0,0,0,0,0)$, $b_1=(1,1,0,0,1)$, $b_2=(0,0,1,0,1)$, $b_3=(0,1,0,1,1)$, $b_4=(0,0,1,1,1)$, let $H$ be the $5\\times5$ Hamming distance matrix of these points, $c=\\log(20/19)$, $d(i,j)=cH_{ij}$, and $Z_{ij}=e^{-d(i,j)}=(19/20)^{H_{ij}}$. Then: (i) $d$ is of negative type, i.e. there are a Euclidean space and a map $\\varphi$ with $\\|\\varphi(i)-\\varphi(j)\\|=\\sqrt{d(i,j)}$; (ii) every nonempty principal submatrix of $Z$ is positive definite; (iii) the deletion procedure (start with $A=X$, solve $Z_Aw_A=\\mathbf 1_A$ and extend by zero; if some coordinate is negative replace $A$ by $\\{i:w_i>0\\}$ and repeat; at the first nonnegative solve return $p=w/\\sum_i w_i$) makes exactly two solves, on $X$ and then on $\\{0,1,4\\}$, and returns $p=\\frac1{61601}(15961,22820,0,0,22820)$; (iv) with $E(p)=p^TZp$ and $p'=\\frac{999}{1000}p+\\frac1{1000}e_3=\\frac1{61601000}(15945039,22797180,0,61601,22797180)$, both probability vectors, $E(p)-E(p')=\\frac{1707687919}{246404000000000}>0$. So $p$ is not diversity-maximizing (a minimizer of $E$ on the simplex).",
+          "title": "An exact five-point negative-type counterexample to negative-weight deletion",
+          "value": "Bouafia's Open problem (arXiv:2605.03681v1, Section 4.1, p. 18) asked whether the irreversible negative-weight deletion algorithm computes the diversity-maximizing measure for all finite metric spaces of negative type. This is a concrete, exactly checkable answer to that part of the question.\n\nThe note takes explicit binary points whose Hamming distance is a squared Euclidean distance, giving negative type, and uses a tensor-product argument for positive definiteness of the similarity matrix. It solves the two rational linear systems exactly to find the deletion output, then expands the quadratic objective bilinearly along the segment toward the unit mass at point 3 to show a strict decrease. This answers the negative-type part of the problem negatively."
+        },
+        "zh": {
+          "statement": "设 $b_0=(0,0,0,0,0)$，$b_1=(1,1,0,0,1)$，$b_2=(0,0,1,0,1)$，$b_3=(0,1,0,1,1)$，$b_4=(0,0,1,1,1)$，$H$ 为这些点的 $5\\times5$ Hamming 距离矩阵，$c=\\log(20/19)$，$d(i,j)=cH_{ij}$，$Z_{ij}=e^{-d(i,j)}=(19/20)^{H_{ij}}$。则：(i) $d$ 为负型，即存在欧氏空间及映射 $\\varphi$ 使 $\\|\\varphi(i)-\\varphi(j)\\|=\\sqrt{d(i,j)}$；(ii) $Z$ 的每个非空主子矩阵正定；(iii) 删除算法（从 $A=X$ 出发，解 $Z_Aw_A=\\mathbf 1_A$ 并补零；若有负坐标，则令 $A$ 为 $\\{i:w_i>0\\}$ 并重复；在第一次得到非负解时返回 $p=w/\\sum_i w_i$）恰好求解两次，先在 $X$ 上、再在 $\\{0,1,4\\}$ 上，返回 $p=\\frac1{61601}(15961,22820,0,0,22820)$；(iv) 记 $E(p)=p^TZp$，$p'=\\frac{999}{1000}p+\\frac1{1000}e_3=\\frac1{61601000}(15945039,22797180,0,61601,22797180)$（二者均为概率向量），则 $E(p)-E(p')=\\frac{1707687919}{246404000000000}>0$。因此 $p$ 不是多样性最大化测度（即 $E$ 在单纯形上的极小点）。",
+          "title": "五点负型反例：负权重删除算法失效",
+          "value": "Bouafia 的公开问题（arXiv:2605.03681v1，第4.1节，第18页）询问不可逆的负权重删除算法是否对所有有限负型度量空间都能算出使多样性最大的测度。本例对该问题的负型部分给出了具体且可精确验证的回答。\n\n本文取显式二进制点，其 Hamming 距离是欧氏距离的平方，从而为负型，并用张量积论证相似度矩阵的正定性。通过精确求解两个有理线性方程组得到删除输出，再沿指向集中于第3号点的单位质量的线段对二次目标函数作双线性展开，证明其严格下降。这否定地回答了该问题的负型部分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 96–97, 100–105, 108–109, 113, 50–53",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note). The question is P. Bouafia's (arXiv:2605.03681v1, Section 4.1, p. 18); the deletion procedure is Bouafia's Algorithm 1 with the stopping condition that every weight is nonnegative, as in the proof of his Theorem 4.",
+        "revision": "8dd44d53bb1981a4bb20da9ea5eeb9c965aa0172",
+        "sha256": "9744ec433327877c051b73de4819115e6025b23c49046e09f11df2a461d8c4c8"
+      },
+      "state": "preparing",
+      "target_digest": "a85ec48054691d29a8a143e9fb74f16789db8e71c9f2cea469c1cd1fad8f85a1"
+    }
+  }
 }
